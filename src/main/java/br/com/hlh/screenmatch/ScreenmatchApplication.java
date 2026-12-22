@@ -1,5 +1,6 @@
 package br.com.hlh.screenmatch;
 
+import br.com.hlh.screenmatch.model.dadosEpisodio;
 import br.com.hlh.screenmatch.model.dadosSerie;
 import br.com.hlh.screenmatch.service.ConsumoAPI;
 import br.com.hlh.screenmatch.service.converteDados;
@@ -22,5 +23,8 @@ public class ScreenmatchApplication implements CommandLineRunner {
 		converteDados conversor = new converteDados();
 		dadosSerie dados = conversor.obterDados(json, dadosSerie.class);
 		System.out.println(dados);
+		json = consumoAPI.obterDados("https://www.omdbapi.com/?t=Dark&season=1&episode=1&apikey=ed4ff614");
+		dadosEpisodio dadosEp = conversor.obterDados(json, dadosEpisodio.class);
+		System.out.println(dadosEp);
 	}
 }
